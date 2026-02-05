@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WB Animate — AI карточки товаров для Wildberries, Ozon и Яндекс Маркета</title>
+    <meta
+      name="description"
+      content="Сгенерируйте готовую карточку товара под требования Wildberries, Ozon и Яндекс Маркета: название, буллеты, описание и структурированные характеристики. Бесплатный режим — локально через Ollama."
+    />
+    <meta name="theme-color" content="#0B1020" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <div class="orb orb--a"></div>
+      <div class="orb orb--b"></div>
+      <div class="orb orb--c"></div>
+      <div class="orb orb--d"></div>
+      <div class="noise"></div>
+    </div>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="WB Animate">
+          <span class="brand__mark" aria-hidden="true">WB</span>
+          <span class="brand__name">Animate</span>
+        </a>
+
+        <nav class="nav" aria-label="Навигация">
+          <a class="nav__link" href="#how">Как работает</a>
+          <a class="nav__link" href="#generator">Генератор</a>
+          <a class="nav__link" href="#formats">Форматы</a>
+          <a class="nav__link" href="#pricing">Монетизация</a>
+          <a class="nav__link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header__actions">
+          <a class="btn btn--ghost" href="#generator">Попробовать</a>
+          <a class="btn btn--primary" href="#generator">Сделать карточку</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero__inner">
+          <div class="hero__copy">
+            <div class="pill">
+              <span class="dot"></span>
+              Бесплатно локально • Под WB / Ozon / Маркет
+            </div>
+
+            <h1 class="h1">
+              Карточки товаров
+              <span class="grad">в один клик</span>
+              <br />
+              для Wildberries, Ozon и Яндекс Маркета
+            </h1>
+
+            <p class="lead">
+              Укажите базовую информацию + фото — получите готовый набор: <strong>название</strong>,
+              <strong>буллеты</strong>, <strong>описание</strong> и <strong>характеристики</strong> с
+              проверками ограничений площадок.
+            </p>
+
+            <div class="hero__cta">
+              <a class="btn btn--primary btn--lg" href="#generator">Сгенерировать карточку</a>
+              <a class="btn btn--ghost btn--lg" href="#how">Посмотреть как это работает</a>
+            </div>
+
+            <div class="hero__badges" aria-label="Ключевые преимущества">
+              <div class="badge">
+                <div class="badge__k">0 ₽</div>
+                <div class="badge__t">в локальном режиме</div>
+              </div>
+              <div class="badge">
+                <div class="badge__k">Валидация</div>
+                <div class="badge__t">длины, запреты, символы</div>
+              </div>
+              <div class="badge">
+                <div class="badge__k">Экспорт</div>
+                <div class="badge__t">JSON/CSV для загрузок</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__card">
+            <div class="glass">
+              <div class="glass__top">
+                <div class="chip">Генерация</div>
+                <div class="chip chip--ok">Проверка формата</div>
+              </div>
+
+              <div class="mock">
+                <div class="mock__img" aria-hidden="true">
+                  <div class="mock__imgInner"></div>
+                </div>
+                <div class="mock__lines" aria-hidden="true">
+                  <div class="line line--w"></div>
+                  <div class="line"></div>
+                  <div class="line"></div>
+                  <div class="line line--w"></div>
+                  <div class="line"></div>
+                </div>
+                <div class="mock__chips" aria-hidden="true">
+                  <span class="tag">WB ≤ 60</span>
+                  <span class="tag">Ozon ≤ 200</span>
+                  <span class="tag">Маркет ≤ 90</span>
+                </div>
+              </div>
+
+              <div class="glass__bottom">
+                <div class="mini">
+                  <div class="mini__k">Фото →</div>
+                  <div class="mini__v">описание</div>
+                </div>
+                <div class="mini">
+                  <div class="mini__k">Поля →</div>
+                  <div class="mini__v">атрибуты</div>
+                </div>
+                <div class="mini">
+                  <div class="mini__k">Текст →</div>
+                  <div class="mini__v">без “воды”</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Карточка товара</span>
+          <span>•</span>
+          <span>Название</span>
+          <span>•</span>
+          <span>Буллеты</span>
+          <span>•</span>
+          <span>Описание</span>
+          <span>•</span>
+          <span>Характеристики</span>
+          <span>•</span>
+          <span>Экспорт</span>
+          <span>•</span>
+          <span>Валидация</span>
+          <span>•</span>
+          <span>Карточка товара</span>
+          <span>•</span>
+          <span>Название</span>
+          <span>•</span>
+          <span>Буллеты</span>
+          <span>•</span>
+          <span>Описание</span>
+          <span>•</span>
+          <span>Характеристики</span>
+          <span>•</span>
+          <span>Экспорт</span>
+          <span>•</span>
+          <span>Валидация</span>
+        </div>
+      </section>
+
+      <section id="how" class="section">
+        <div class="container">
+          <div class="section__head reveal">
+            <h2 class="h2">Как работает</h2>
+            <p class="muted">
+              Логика максимально практичная: сначала собираем факты, потом генерируем, затем
+              “дотягиваем” под ограничения площадок.
+            </p>
+          </div>
+
+          <div class="grid3">
+            <article class="card reveal">
+              <div class="card__num">01</div>
+              <h3 class="h3">Вы даёте минимум</h3>
+              <p class="muted">
+                Название/бренд/ключевые характеристики + фото. Можно добавить габариты, материал,
+                комплектацию и УТП.
+              </p>
+            </article>
+            <article class="card reveal">
+              <div class="card__num">02</div>
+              <h3 class="h3">ИИ формирует текст</h3>
+              <p class="muted">
+                Бесплатный режим: локально через <strong>Ollama</strong> (без ключей). Если ИИ не
+                доступен — шаблонная генерация всё равно выдаст корректный формат.
+              </p>
+            </article>
+            <article class="card reveal">
+              <div class="card__num">03</div>
+              <h3 class="h3">Проверка и экспорт</h3>
+              <p class="muted">
+                Валидация длины названия/описания и запретных символов. Выгрузка JSON/CSV, удобно для
+                дальнейших загрузок и интеграций.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="generator" class="section section--alt">
+        <div class="container">
+          <div class="section__head reveal">
+            <h2 class="h2">Генератор карточки</h2>
+            <p class="muted">
+              Заполните поля, прикрепите фото, выберите площадки и нажмите “Сгенерировать”.
+            </p>
+          </div>
+
+          <div class="builder">
+            <form id="form" class="builder__form reveal">
+              <div class="form__row">
+                <label class="label" for="marketplaces">Площадки</label>
+                <div id="marketplaces" class="checks" role="group" aria-label="Площадки">
+                  <label class="check">
+                    <input type="checkbox" name="mp" value="wb" checked />
+                    <span>Wildberries</span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="mp" value="ozon" checked />
+                    <span>Ozon</span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" name="mp" value="ym" checked />
+                    <span>Яндекс Маркет</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form__row">
+                <label class="label" for="aiMode">Режим</label>
+                <div class="seg" role="group" aria-label="Режим генерации">
+                  <label class="seg__item">
+                    <input type="radio" name="aiMode" value="ollama" checked />
+                    <span>ИИ (Ollama)</span>
+                  </label>
+                  <label class="seg__item">
+                    <input type="radio" name="aiMode" value="template" />
+                    <span>Шаблонный</span>
+                  </label>
+                </div>
+                <p class="hint">
+                  Для Ollama: установите приложение и запустите модель. Инструкция ниже в README.
+                </p>
+              </div>
+
+              <div class="form__grid">
+                <div class="field">
+                  <label class="label" for="productName">Товар (кратко)</label>
+                  <input
+                    class="input"
+                    id="productName"
+                    name="productName"
+                    placeholder="Например: Термокружка"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label class="label" for="brand">Бренд</label>
+                  <input class="input" id="brand" name="brand" placeholder="Например: Tefal" />
+                </div>
+                <div class="field">
+                  <label class="label" for="model">Модель / серия</label>
+                  <input class="input" id="model" name="model" placeholder="Например: TravelPro 500" />
+                </div>
+                <div class="field">
+                  <label class="label" for="category">Категория (для лимитов)</label>
+                  <select class="input" id="category" name="category">
+                    <option value="default" selected>По умолчанию</option>
+                    <option value="health">Здоровье / Фарма (WB 5000)</option>
+                    <option value="home">Дом (WB 4000)</option>
+                    <option value="special3000">Категории WB 3000</option>
+                    <option value="alcohol">Алкоголь / Цифровой контент (WB 1000)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="features">Ключевые характеристики (через запятую)</label>
+                <textarea
+                  class="input input--ta"
+                  id="features"
+                  name="features"
+                  rows="3"
+                  placeholder="Например: 500 мл, нержавеющая сталь, держит тепло 6 часов, герметичная крышка"
+                ></textarea>
+              </div>
+
+              <div class="form__grid">
+                <div class="field">
+                  <label class="label" for="color">Цвет</label>
+                  <input class="input" id="color" name="color" placeholder="Например: чёрный" />
+                </div>
+                <div class="field">
+                  <label class="label" for="material">Материал</label>
+                  <input class="input" id="material" name="material" placeholder="Например: сталь, пластик" />
+                </div>
+                <div class="field">
+                  <label class="label" for="size">Размеры</label>
+                  <input class="input" id="size" name="size" placeholder="Например: 24×7 см" />
+                </div>
+                <div class="field">
+                  <label class="label" for="country">Страна</label>
+                  <input class="input" id="country" name="country" placeholder="Например: Китай" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label" for="bundle">Комплектация</label>
+                <input class="input" id="bundle" name="bundle" placeholder="Например: термокружка, инструкция" />
+              </div>
+
+              <div class="form__row">
+                <div class="field field--file">
+                  <label class="label" for="photo">Фото товара</label>
+                  <input class="input" id="photo" name="photo" type="file" accept="image/*" />
+                  <div id="photoPreview" class="preview" hidden>
+                    <img id="photoImg" alt="Превью товара" />
+                    <button type="button" id="photoClear" class="btn btn--ghost btn--sm">Убрать</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="ollamaModel">Ollama модель</label>
+                  <input class="input" id="ollamaModel" name="ollamaModel" value="llama3.1:8b-instruct" />
+                  <p class="hint">Можно заменить на `qwen2.5:7b-instruct`, `mistral`, и т.п.</p>
+                </div>
+              </div>
+
+              <div class="form__actions">
+                <button id="generateBtn" class="btn btn--primary btn--lg" type="submit">
+                  Сгенерировать
+                </button>
+                <button id="resetBtn" class="btn btn--ghost btn--lg" type="button">Сбросить</button>
+                <div id="status" class="status" role="status" aria-live="polite"></div>
+              </div>
+            </form>
+
+            <div class="builder__out reveal">
+              <div class="tabs" role="tablist" aria-label="Результаты по площадкам">
+                <button class="tab is-active" type="button" data-tab="wb" role="tab">WB</button>
+                <button class="tab" type="button" data-tab="ozon" role="tab">Ozon</button>
+                <button class="tab" type="button" data-tab="ym" role="tab">Маркет</button>
+              </div>
+
+              <div class="panel is-active" data-panel="wb" role="tabpanel">
+                <div class="out__head">
+                  <div class="out__title">Wildberries</div>
+                  <div class="out__meta">
+                    <span class="pill pill--tiny">Название ≤ 60</span>
+                    <span class="pill pill--tiny">Описание зависит от категории</span>
+                  </div>
+                </div>
+
+                <div class="out__grid">
+                  <div class="field">
+                    <label class="label">Название</label>
+                    <div class="counter">
+                      <input class="input" id="wbTitle" />
+                      <span class="counter__n" id="wbTitleN">0</span>
+                    </div>
+                    <div class="issues" id="wbTitleIssues"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Буллеты</label>
+                    <textarea class="input input--ta" id="wbBullets" rows="6"></textarea>
+                  </div>
+                  <div class="field">
+                    <label class="label">Описание</label>
+                    <div class="counter">
+                      <textarea class="input input--ta" id="wbDesc" rows="10"></textarea>
+                      <span class="counter__n" id="wbDescN">0</span>
+                    </div>
+                    <div class="issues" id="wbDescIssues"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Характеристики (JSON)</label>
+                    <textarea class="input input--ta code" id="wbAttrs" rows="10"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" data-panel="ozon" role="tabpanel">
+                <div class="out__head">
+                  <div class="out__title">Ozon</div>
+                  <div class="out__meta">
+                    <span class="pill pill--tiny">Название ≤ 200</span>
+                    <span class="pill pill--tiny">Описание ≤ 6000</span>
+                  </div>
+                </div>
+
+                <div class="out__grid">
+                  <div class="field">
+                    <label class="label">Название</label>
+                    <div class="counter">
+                      <input class="input" id="ozonTitle" />
+                      <span class="counter__n" id="ozonTitleN">0</span>
+                    </div>
+                    <div class="issues" id="ozonTitleIssues"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Буллеты</label>
+                    <textarea class="input input--ta" id="ozonBullets" rows="6"></textarea>
+                  </div>
+                  <div class="field">
+                    <label class="label">Описание</label>
+                    <div class="counter">
+                      <textarea class="input input--ta" id="ozonDesc" rows="10"></textarea>
+                      <span class="counter__n" id="ozonDescN">0</span>
+                    </div>
+                    <div class="issues" id="ozonDescIssues"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Характеристики (JSON)</label>
+                    <textarea class="input input--ta code" id="ozonAttrs" rows="10"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" data-panel="ym" role="tabpanel">
+                <div class="out__head">
+                  <div class="out__title">Яндекс Маркет</div>
+                  <div class="out__meta">
+                    <span class="pill pill--tiny">Название ≤ 90</span>
+                    <span class="pill pill--tiny">Описание ≤ 2500</span>
+                  </div>
+                </div>
+
+                <div class="out__grid">
+                  <div class="field">
+                    <label class="label">Название</label>
+                    <div class="counter">
+                      <input class="input" id="ymTitle" />
+                      <span class="counter__n" id="ymTitleN">0</span>
+                    </div>
+                    <div class="issues" id="ymTitleIssues"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Буллеты</label>
+                    <textarea class="input input--ta" id="ymBullets" rows="6"></textarea>
+                  </div>
+                  <div class="field">
+                    <label class="label">Описание</label>
+                    <div class="counter">
+                      <textarea class="input input--ta" id="ymDesc" rows="10"></textarea>
+                      <span class="counter__n" id="ymDescN">0</span>
+                    </div>
+                    <div class="issues" id="ymDescIssues"></div>
+                  </div>
+                  <div class="field">
+                    <label class="label">Характеристики (JSON)</label>
+                    <textarea class="input input--ta code" id="ymAttrs" rows="10"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="out__actions">
+                <button class="btn btn--ghost" type="button" data-copy="current">Копировать</button>
+                <button class="btn btn--ghost" type="button" data-dl="json">Скачать JSON</button>
+                <button class="btn btn--ghost" type="button" data-dl="csv">Скачать CSV</button>
+                <button class="btn btn--primary" type="button" data-dlimg="png">Скачать PNG (картинки)</button>
+                <div class="status status--small" id="outStatus"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="formats" class="section">
+        <div class="container">
+          <div class="section__head reveal">
+            <h2 class="h2">Мы учитываем форматы площадок</h2>
+            <p class="muted">
+              Прямо в UI видны лимиты и предупреждения. Генерация старается “влезать” в правила без
+              потери смысла.
+            </p>
+          </div>
+          <div class="grid3">
+            <article class="card card--accent reveal">
+              <h3 class="h3">Wildberries</h3>
+              <p class="muted">
+                Название до 60 символов. Описание — лимит зависит от категории. Авто‑проверка и
+                аккуратная обрезка.
+              </p>
+              <div class="small muted">
+                Источник: справка продавца WB (правила заполнения карточки).
+              </div>
+            </article>
+            <article class="card reveal">
+              <h3 class="h3">Ozon</h3>
+              <p class="muted">
+                Название до 200 символов. Описание до 6000. Запрещаем ссылки/контакты и “крикливые”
+                формулировки в шаблонном режиме.
+              </p>
+            </article>
+            <article class="card reveal">
+              <h3 class="h3">Яндекс Маркет</h3>
+              <p class="muted">
+                Название до 90 символов и запрет ряда символов. Описание до 2500. Плюс подсказки по
+                параметрам.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section section--alt">
+        <div class="container">
+          <div class="section__head reveal">
+            <h2 class="h2">Как это будет приносить прибыль</h2>
+            <p class="muted">
+              Сайт уже спроектирован под будущую монетизацию: от freemium до подписки и тарифа “для
+              агентств”.
+            </p>
+          </div>
+          <div class="grid3">
+            <article class="card reveal">
+              <h3 class="h3">Freemium</h3>
+              <p class="muted">
+                Бесплатно: 3 генерации/день и базовый экспорт. Платно: безлимит + быстрые шаблоны под
+                категории.
+              </p>
+            </article>
+            <article class="card reveal">
+              <h3 class="h3">Подписка</h3>
+              <p class="muted">
+                Пакеты по количеству карточек/месяц, история, командная работа, бренд‑гайд и “тон
+                бренда”.
+              </p>
+            </article>
+            <article class="card reveal">
+              <h3 class="h3">B2B / Агентства</h3>
+              <p class="muted">
+                Мульти‑магазины, экспорт под массовую загрузку, API, роли, шаблоны под категории и
+                A/B‑варианты.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section__head reveal">
+            <h2 class="h2">FAQ</h2>
+            <p class="muted">Самые частые вопросы про “бесплатно”, правила и качество текста.</p>
+          </div>
+          <div class="faq">
+            <details class="faq__item reveal" open>
+              <summary>Это правда бесплатно?</summary>
+              <p class="muted">
+                Да, если вы используете режим <strong>ИИ (Ollama)</strong>: модель запускается на вашем
+                компьютере, без платных ключей. В шаблонном режиме генерация тоже бесплатна.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Как вы “учитываете требования площадок”?</summary>
+              <p class="muted">
+                Мы применяем лимиты (длина названия/описания), запрещённые символы и базовые запреты
+                (ссылки/контакты) как валидаторы. При генерации текст автоматически корректируется.
+              </p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Можно ли сделать массовую генерацию и загрузку?</summary>
+              <p class="muted">
+                Да, следующий шаг — импорт CSV/XLSX (список товаров) и пакетная генерация с экспортом
+                под шаблоны загрузок площадок.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container footer__inner">
+          <div class="footer__left">
+            <div class="brand brand--sm">
+              <span class="brand__mark" aria-hidden="true">WB</span>
+              <span class="brand__name">Animate</span>
+            </div>
+            <div class="muted small">
+              MVP • Дизайн вдохновлён:
+              <a class="link" href="https://swabtheworld.com/en/" target="_blank" rel="noreferrer"
+                >Swab The World</a
+              >
+              и
+              <a class="link" href="https://www.sweetpunk.com/" target="_blank" rel="noreferrer"
+                >Sweetpunk</a
+              >.
+            </div>
+          </div>
+          <div class="footer__right">
+            <a class="link" href="#generator">Генератор</a>
+            <a class="link" href="#formats">Форматы</a>
+            <a class="link" href="#pricing">Монетизация</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
